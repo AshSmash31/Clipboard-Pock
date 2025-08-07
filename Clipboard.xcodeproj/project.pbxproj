@@ -6,7 +6,15 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		0A1FEAA9835141469E34E1BA /* Pods_Clipboard.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 019A33C034CC90E2476FC822 /* Pods_Clipboard.framework */; };
+		B46C0B022E3485A900390DCF /* PockKit in Frameworks */ = {isa = PBXBuildFile; productRef = B46C0B012E3485A900390DCF /* PockKit */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
+		019A33C034CC90E2476FC822 /* Pods_Clipboard.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Clipboard.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		084F27278458C10231250A92 /* Pods-Clipboard.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Clipboard.debug.xcconfig"; path = "Target Support Files/Pods-Clipboard/Pods-Clipboard.debug.xcconfig"; sourceTree = "<group>"; };
+		522B0ECBFF2FDE3B04334FCE /* Pods-Clipboard.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Clipboard.release.xcconfig"; path = "Target Support Files/Pods-Clipboard/Pods-Clipboard.release.xcconfig"; sourceTree = "<group>"; };
 		B46C0AED2E34848400390DCF /* Clipboard.pock */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Clipboard.pock; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -36,17 +44,38 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B46C0B022E3485A900390DCF /* PockKit in Frameworks */,
+				0A1FEAA9835141469E34E1BA /* Pods_Clipboard.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		11720A50EFAF4A0870D37238 /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				084F27278458C10231250A92 /* Pods-Clipboard.debug.xcconfig */,
+				522B0ECBFF2FDE3B04334FCE /* Pods-Clipboard.release.xcconfig */,
+			);
+			path = Pods;
+			sourceTree = "<group>";
+		};
+		4BF1718C97F380AD73943754 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				019A33C034CC90E2476FC822 /* Pods_Clipboard.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		B46C0AE32E34848400390DCF = {
 			isa = PBXGroup;
 			children = (
 				B46C0AEF2E34848400390DCF /* Clipboard */,
 				B46C0AEE2E34848400390DCF /* Products */,
+				11720A50EFAF4A0870D37238 /* Pods */,
+				4BF1718C97F380AD73943754 /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -65,6 +94,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = B46C0AF62E34848400390DCF /* Build configuration list for PBXNativeTarget "Clipboard" */;
 			buildPhases = (
+				35FB2B827570236EA676869B /* [CP] Check Pods Manifest.lock */,
 				B46C0AE82E34848400390DCF /* Sources */,
 				B46C0AE92E34848400390DCF /* Frameworks */,
 				B46C0AEA2E34848400390DCF /* Resources */,
@@ -78,8 +108,6 @@
 				B46C0AEF2E34848400390DCF /* Clipboard */,
 			);
 			name = Clipboard;
-			packageProductDependencies = (
-			);
 			productName = Clipboard;
 			productReference = B46C0AED2E34848400390DCF /* Clipboard.pock */;
 			productType = "com.apple.product-type.bundle";
@@ -108,6 +136,9 @@
 			);
 			mainGroup = B46C0AE32E34848400390DCF;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				B46C0B002E3485A900390DCF /* XCRemoteSwiftPackageReference "pockkit" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = B46C0AEE2E34848400390DCF /* Products */;
 			projectDirPath = "";
@@ -129,6 +160,28 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
+		35FB2B827570236EA676869B /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-Clipboard-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
 		B46C0AEB2E34848400390DCF /* [PK] Install widget */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -162,12 +215,14 @@
 /* Begin XCBuildConfiguration section */
 		B46C0AF72E34848400390DCF /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 084F27278458C10231250A92 /* Pods-Clipboard.debug.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 7TP3WC885S;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Clipboard/Info.plist;
 				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Application\\ Support/Pock/Widgets";
@@ -182,12 +237,14 @@
 		};
 		B46C0AF82E34848400390DCF /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 522B0ECBFF2FDE3B04334FCE /* Pods-Clipboard.release.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 7TP3WC885S;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Clipboard/Info.plist;
 				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Application\\ Support/Pock/Widgets";
@@ -238,7 +295,7 @@
 				DEVELOPMENT_TEAM = 7TP3WC885S;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -300,7 +357,7 @@
 				DEVELOPMENT_TEAM = 7TP3WC885S;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
@@ -339,6 +396,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		B46C0B002E3485A900390DCF /* XCRemoteSwiftPackageReference "pockkit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/pock/pockkit.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.3.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		B46C0B012E3485A900390DCF /* PockKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = B46C0B002E3485A900390DCF /* XCRemoteSwiftPackageReference "pockkit" */;
+			productName = PockKit;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = B46C0AE42E34848400390DCF /* Project object */;
 }
